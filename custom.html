@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Custom Designs | Lucky Flash Co.</title>
+  <meta name="description" content="Request custom temporary tattoos for your event from Lucky Flash Co., from birthday flash sheets and wedding monograms to company logos.">
+
+  <!-- Retro web fonts. If you're offline, the backup fonts are used. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&family=Shrikhand&display=swap" rel="stylesheet">
+
+  <style>
+    /* ---------- Brand settings ---------- */
+    :root {
+      --cream: #FFF2D9;
+      --ink: #11100D;
+      --red: #BF0B1C;
+      --gold: #FFB743;
+      --logo-cream: #FEF0DD; /* matches the background inside your logo PNGs */
+      --display: "Shrikhand", "Cooper Black", Georgia, serif;
+      --body: "Nunito", "Trebuchet MS", Arial, sans-serif;
+    }
+
+    /* ---------- Base ---------- */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--cream);
+      color: var(--ink);
+      font-family: var(--body);
+      font-size: 1.0625rem;
+      line-height: 1.65;
+    }
+    img { display: block; max-width: 100%; height: auto; }
+    a { color: inherit; }
+    a:focus-visible { outline: 3px solid var(--red); outline-offset: 4px; }
+
+    .wrap { width: min(1100px, 100% - 32px); margin-inline: auto; }
+
+    h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.2; }
+    h1 { font-size: clamp(1.9rem, 5vw, 3.2rem); }
+    h2 { font-size: clamp(1.75rem, 4vw, 2.5rem); }
+    h3 { font-size: 1.35rem; }
+    .red { color: var(--red); }
+    .gold-text { color: var(--gold); }
+    .cream-text { color: var(--logo-cream); }
+    .nowrap { white-space: nowrap; }
+    .headline-line { display: block; }
+
+    .skip-link {
+      position: absolute; left: 12px; top: -80px; z-index: 10;
+      background: var(--ink); color: var(--cream); padding: 10px 16px;
+    }
+    .skip-link:focus { top: 12px; }
+
+    /* ---------- Header and navigation ---------- */
+    .site-header { background: #FEF2E3; border-bottom: 3px solid var(--ink); }
+    .nav-row {
+      width: min(1200px, 100% - 32px); margin-inline: auto;
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      padding: 10px 0;
+    }
+    .brand { flex-shrink: 0; }
+    .brand img {
+      width: 520px;
+      /* trims the empty space above and below the header logo */
+      aspect-ratio: 2172 / 520; object-fit: cover;
+    }
+    .nav-links {
+      list-style: none; display: flex; flex-wrap: wrap;
+      justify-content: center; gap: 6px;
+    }
+    .nav-links a {
+      display: flex; align-items: center; justify-content: center;
+      min-height: 44px; padding: 6px 12px;
+      font-weight: 800; font-size: .95rem; text-decoration: none; text-align: center;
+      text-transform: uppercase; letter-spacing: .06em;
+      border: 2px solid transparent; border-radius: 999px;
+    }
+    .nav-links a:hover { border-color: var(--ink); background: var(--gold); }
+    .nav-links a[aria-current="page"] { background: var(--red); color: var(--cream); }
+
+    /* Striped trim under the header */
+    .trim {
+      height: 14px; border-bottom: 3px solid var(--ink);
+      background: repeating-linear-gradient(90deg,
+        var(--red) 0 28px, var(--cream) 28px 56px,
+        var(--gold) 56px 84px, var(--cream) 84px 112px);
+    }
+
+    /* ---------- Twinkle stars (decoration only) ---------- */
+    .star {
+      position: absolute; width: 36px; height: 36px;
+      fill: var(--gold); stroke: var(--ink); stroke-width: 5;
+      stroke-linejoin: round; pointer-events: none;
+      animation: twinkle 2.8s ease-in-out infinite;
+    }
+    .star.small { width: 22px; height: 22px; }
+    .star.later { animation-delay: 1.3s; }
+    @keyframes twinkle {
+      0%, 100% { transform: scale(1) rotate(0); }
+      50% { transform: scale(.75) rotate(10deg); }
+    }
+
+    /* ---------- Buttons ---------- */
+    .button {
+      display: inline-block; padding: 15px 28px;
+      background: var(--red); color: var(--cream);
+      font-weight: 800; font-size: 1.1rem; text-decoration: none; text-align: center;
+      border: 3px solid var(--ink); border-radius: 999px;
+      box-shadow: 5px 5px 0 var(--ink);
+      transition: transform .15s, box-shadow .15s;
+    }
+    .button:hover { transform: translate(2px, 2px); box-shadow: 3px 3px 0 var(--ink); }
+    .button.gold { background: var(--gold); color: var(--ink); }
+
+    /* ---------- Page introduction ---------- */
+    .page-intro { position: relative; background: var(--ink); color: var(--cream);
+      border-bottom: 3px solid var(--ink); padding: 56px 0 52px; text-align: center; }
+    .page-intro p { max-width: 640px; margin: 14px auto 0; font-size: 1.15rem; }
+    .page-intro a:focus-visible { outline-color: var(--cream); }
+
+    /* ---------- How to request ---------- */
+    .section { padding: 64px 0; text-align: center; }
+    .section h2 { color: var(--red); }
+    .section-note { max-width: 640px; margin: 12px auto 0; }
+    .steps, .concepts { list-style: none; display: grid; gap: 24px; margin-top: 36px; }
+    .steps { grid-template-columns: repeat(4, 1fr); }
+    .step, .concept {
+      background: var(--logo-cream); color: var(--ink);
+      border: 3px solid var(--ink); border-radius: 18px;
+    }
+    .step { padding: 24px 18px; box-shadow: 6px 6px 0 var(--ink); }
+    .step-number { display: grid; place-items: center; width: 56px; height: 56px;
+      margin: 0 auto 14px; font-family: var(--display); font-size: 1.5rem;
+      background: var(--gold); border: 3px solid var(--ink); border-radius: 50%; }
+    .step h3, .concept h3 { color: var(--red); margin-bottom: 10px; }
+
+    /* ---------- Example concepts ---------- */
+    .section.dark { background: var(--ink); color: var(--cream);
+      border-top: 3px solid var(--ink); }
+    .section.dark h2 { color: var(--gold); }
+    .concepts { grid-template-columns: repeat(3, 1fr); }
+    .concept { padding: 14px 14px 22px; }
+    .concept h3 { margin-top: 18px; }
+    /* The example photos are 4:3, so they show without cropping */
+    img.mockup { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: contain; border-radius: 10px; }
+    .placeholder {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 10px; padding: 16px; text-align: center;
+      border: 3px dashed var(--red); border-radius: 10px;
+    }
+    .placeholder svg { width: 52px; height: 52px; fill: var(--gold);
+      stroke: var(--ink); stroke-width: 5; stroke-linejoin: round; }
+
+    /* ---------- Booking call-to-action ---------- */
+    .booking { position: relative; background: var(--red); color: var(--cream);
+      border-block: 3px solid var(--ink); padding: 60px 0; text-align: center; }
+    .booking p { max-width: 560px; margin: 12px auto 28px; }
+    .booking a:focus-visible { outline-color: var(--cream); }
+
+    /* ---------- Footer ---------- */
+    footer { background: var(--ink); color: var(--cream); text-align: center; padding: 30px 16px; }
+    footer .tagline { font-family: var(--display); color: var(--gold); font-size: 1.25rem; }
+
+    @media (max-width: 960px) {
+      .steps { grid-template-columns: repeat(2, 1fr); }
+      .concepts { grid-template-columns: 1fr; max-width: 440px; margin-inline: auto; }
+    }
+
+    /* ---------- Phone ---------- */
+    @media (max-width: 680px) {
+      .brand, .brand img { width: 100%; max-width: 520px; }
+      .nav-links { display: grid; grid-template-columns: repeat(3, 1fr); width: 100%; }
+      .nav-links li, .nav-links a { height: 100%; }
+      .nav-links a { padding: 6px 4px; font-size: .78rem; letter-spacing: .01em; line-height: 1.2;
+        border-color: var(--ink); border-radius: 12px; }
+      .page-intro { padding: 42px 0 40px; }
+      .section { padding: 48px 0; }
+      .steps { grid-template-columns: 1fr; }
+      .booking .button { display: block; }
+      .star { width: 24px; height: 24px; }
+      .star.small { width: 18px; height: 18px; }
+    }
+
+    /* Respect visitors who turn off motion */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .star { animation: none; }
+      .button { transition: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Reusable twinkle star shape -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="twinkle" viewBox="0 0 100 100">
+      <path d="M50 4 Q57 38 86 50 Q57 62 50 96 Q43 62 14 50 Q43 38 50 4Z"/>
+    </symbol>
+  </svg>
+
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <nav class="nav-row" aria-label="Main navigation">
+      <a class="brand" href="index.html">
+        <img src="Lucky_Flash_Header.png" alt="Lucky Flash Co. home" width="2172" height="724">
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="gallery.html">Flash Gallery</a></li>
+        <li><a href="custom.html" aria-current="page">Custom Designs</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+        <li><a href="contact.html">Contact and Booking</a></li>
+      </ul>
+    </nav>
+  </header>
+  <div class="trim" aria-hidden="true"></div>
+
+  <main id="main">
+
+    <!-- ========== PAGE INTRODUCTION ========== -->
+    <section class="page-intro" aria-labelledby="page-title">
+      <svg class="star" style="left:7%; top:34px" aria-hidden="true"><use href="#twinkle"/></svg>
+      <svg class="star small later" style="right:9%; top:56px" aria-hidden="true"><use href="#twinkle"/></svg>
+      <div class="wrap">
+        <h1 id="page-title"><span class="red">Custom</span> <span class="gold-text">Designs</span></h1>
+        <p>Make your event’s lucky look your own with custom temporary tattoos made to match your party theme or company branding.</p>
+      </div>
+    </section>
+
+    <!-- ========== HOW TO REQUEST ========== -->
+    <section class="section" aria-labelledby="request-title">
+      <div class="wrap">
+        <h2 id="request-title">How to Request a Design</h2>
+        <p class="section-note">Start with your idea. It doesn’t need to be perfectly planned.</p>
+        <ol class="steps">
+          <li class="step">
+            <span class="step-number" aria-hidden="true">1</span>
+            <h3>Send an Inquiry</h3>
+            <p>Use the button on this page to visit Contact and Booking. Tell us you’re interested in custom temporary tattoos.</p>
+          </li>
+          <li class="step">
+            <span class="step-number" aria-hidden="true">2</span>
+            <h3>Share Event Details</h3>
+            <p>Include your event date, location, type of celebration, and estimated guest count.</p>
+          </li>
+          <li class="step">
+            <span class="step-number" aria-hidden="true">3</span>
+            <h3>Describe Your Idea</h3>
+            <p>Tell us about your theme, colors, wording, or symbols. For company branding, mention the logo and brand colors you want to use.</p>
+          </li>
+          <li class="step">
+            <span class="step-number" aria-hidden="true">4</span>
+            <h3>Talk Through the Design</h3>
+            <p>Discuss your idea and any questions about design options, timing, and pricing before making plans.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ========== EXAMPLE CONCEPTS ========== -->
+    <section class="section dark" aria-labelledby="concepts-title">
+      <div class="wrap">
+        <h2 id="concepts-title">Example Concepts</h2>
+        <p class="section-note">A few ideas to spark your imagination.</p>
+
+        <!--
+          HOW TO ADD A MOCK-UP
+          1. Put the image in the same folder as custom.html.
+          2. Replace one whole <div class="mockup placeholder"> ... </div> with:
+             <img class="mockup" src="your-mockup.png" alt="Describe what the mock-up shows">
+          Match the filename and capitalization exactly.
+        -->
+        <ul class="concepts">
+          <li class="concept">
+            <img class="mockup" src="Fairy.png" width="1448" height="1086" alt="Smiling girl looking in a hand mirror at her face paint of a rainbow, pink butterfly, flowers, and sparkles">
+            <h3>Themed Birthdays</h3>
+            <p>For a fairy-themed birthday, kids could get face paint with butterflies, flowers, rainbows, and sparkly stars.</p>
+          </li>
+          <li class="concept">
+            <img class="mockup" src="Wed.png" width="1448" height="1086" alt="Lucky Flash Co. card holding a temporary tattoo of the initials C and Z inside a heart with a gold sparkle">
+            <h3>Weddings</h3>
+            <p>Celebrate the happy couple with a temporary tattoo of their initials inside a simple heart with a gold sparkle, for guests to wear.</p>
+          </li>
+          <li class="concept">
+            <img class="mockup" src="BFMphoto.png" width="1448" height="1086" alt="Stack of temporary tattoos reading Best Friends Merch with a red star, displayed at an outdoor concert">
+            <h3>Brand Activations</h3>
+            <p>A company logo made into a temporary tattoo in brand colors, for guests to wear at a product launch.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ========== BOOKING ========== -->
+    <section class="booking" aria-labelledby="booking-title">
+      <svg class="star" style="left:7%; top:28px" aria-hidden="true"><use href="#twinkle"/></svg>
+      <svg class="star small later" style="right:9%; top:44px" aria-hidden="true"><use href="#twinkle"/></svg>
+      <div class="wrap">
+        <h2 id="booking-title">Have An Idea In Mind?</h2>
+        <p>Tell us about your event and the design you’re imagining.</p>
+        <a class="button gold" href="contact.html">Request a Custom Design</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p class="tagline">A little luck goes a long way.</p>
+    <p>&copy; 2026 Lucky Flash Co.</p>
+  </footer>
+
+</body>
+</html>

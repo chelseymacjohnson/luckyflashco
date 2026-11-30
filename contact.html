@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact and Booking | Lucky Flash Co.</title>
+  <meta name="description" content="Send Lucky Flash Co. a booking inquiry and tell us about your event.">
+
+  <!-- Retro web fonts. If you're offline, the backup fonts are used. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&family=Shrikhand&display=swap" rel="stylesheet">
+
+  <style>
+    /* ---------- Brand settings ---------- */
+    :root {
+      --cream: #FFF2D9;
+      --ink: #11100D;
+      --red: #BF0B1C;
+      --gold: #FFB743;
+      --logo-cream: #FEF0DD; /* matches the background inside your logo PNGs */
+      --display: "Shrikhand", "Cooper Black", Georgia, serif;
+      --body: "Nunito", "Trebuchet MS", Arial, sans-serif;
+    }
+
+    /* ---------- Base ---------- */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--cream);
+      color: var(--ink);
+      font-family: var(--body);
+      font-size: 1.0625rem;
+      line-height: 1.65;
+    }
+    img { display: block; max-width: 100%; height: auto; }
+    a { color: inherit; }
+    a:focus-visible { outline: 3px solid var(--red); outline-offset: 4px; }
+
+    .wrap { width: min(1100px, 100% - 32px); margin-inline: auto; }
+
+    h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.2; }
+    h1 { font-size: clamp(1.9rem, 5vw, 3.2rem); }
+    h2 { font-size: clamp(1.75rem, 4vw, 2.5rem); }
+    h3 { font-size: 1.35rem; }
+    .red { color: var(--red); }
+    .gold-text { color: var(--gold); }
+    .cream-text { color: var(--logo-cream); }
+    .nowrap { white-space: nowrap; }
+    .headline-line { display: block; }
+
+    .skip-link {
+      position: absolute; left: 12px; top: -80px; z-index: 10;
+      background: var(--ink); color: var(--cream); padding: 10px 16px;
+    }
+    .skip-link:focus { top: 12px; }
+
+    /* ---------- Header and navigation ---------- */
+    .site-header { background: #FEF2E3; border-bottom: 3px solid var(--ink); }
+    .nav-row {
+      width: min(1200px, 100% - 32px); margin-inline: auto;
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      padding: 10px 0;
+    }
+    .brand { flex-shrink: 0; }
+    .brand img {
+      width: 520px;
+      /* trims the empty space above and below the header logo */
+      aspect-ratio: 2172 / 520; object-fit: cover;
+    }
+    .nav-links {
+      list-style: none; display: flex; flex-wrap: wrap;
+      justify-content: center; gap: 6px;
+    }
+    .nav-links a {
+      display: flex; align-items: center; justify-content: center;
+      min-height: 44px; padding: 6px 12px;
+      font-weight: 800; font-size: .95rem; text-decoration: none; text-align: center;
+      text-transform: uppercase; letter-spacing: .06em;
+      border: 2px solid transparent; border-radius: 999px;
+    }
+    .nav-links a:hover { border-color: var(--ink); background: var(--gold); }
+    .nav-links a[aria-current="page"] { background: var(--red); color: var(--cream); }
+
+    /* Striped trim under the header */
+    .trim {
+      height: 14px; border-bottom: 3px solid var(--ink);
+      background: repeating-linear-gradient(90deg,
+        var(--red) 0 28px, var(--cream) 28px 56px,
+        var(--gold) 56px 84px, var(--cream) 84px 112px);
+    }
+
+    /* ---------- Twinkle stars (decoration only) ---------- */
+    .star {
+      position: absolute; width: 36px; height: 36px;
+      fill: var(--gold); stroke: var(--ink); stroke-width: 5;
+      stroke-linejoin: round; pointer-events: none;
+      animation: twinkle 2.8s ease-in-out infinite;
+    }
+    .star.small { width: 22px; height: 22px; }
+    .star.later { animation-delay: 1.3s; }
+    @keyframes twinkle {
+      0%, 100% { transform: scale(1) rotate(0); }
+      50% { transform: scale(.75) rotate(10deg); }
+    }
+
+    /* ---------- Buttons ---------- */
+    .button {
+      display: inline-block; padding: 15px 28px;
+      background: var(--red); color: var(--cream);
+      font-weight: 800; font-size: 1.1rem; text-decoration: none; text-align: center;
+      border: 3px solid var(--ink); border-radius: 999px;
+      box-shadow: 5px 5px 0 var(--ink);
+      transition: transform .15s, box-shadow .15s;
+    }
+    .button:hover { transform: translate(2px, 2px); box-shadow: 3px 3px 0 var(--ink); }
+    .button.gold { background: var(--gold); color: var(--ink); }
+
+    /* ---------- Page introduction ---------- */
+    .page-intro { position: relative; background: var(--ink); color: var(--cream);
+      border-bottom: 3px solid var(--ink); padding: 56px 0 52px; text-align: center; }
+    .page-intro p { max-width: 640px; margin: 14px auto 0; font-size: 1.15rem; }
+    .page-intro a:focus-visible { outline-color: var(--cream); }
+
+    /* ---------- Booking form ---------- */
+    .form-section { padding: 56px 0 68px; }
+    .booking-form {
+      max-width: 760px; margin-inline: auto; padding: 32px;
+      background: var(--logo-cream); border: 3px solid var(--ink); border-radius: 22px;
+      box-shadow: 8px 8px 0 var(--ink);
+    }
+    .required-note { margin-bottom: 22px; }
+    .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .full { grid-column: 1 / -1; }
+    .field { display: flex; flex-direction: column; justify-content: flex-end; min-width: 0; }
+    label, legend { font-weight: 800; }
+    .field label { margin-bottom: 6px; }
+    input:not([type="checkbox"]), select, textarea {
+      width: 100%; min-width: 0; min-height: 50px; padding: 10px 14px;
+      font: 400 1rem var(--body); color: var(--ink); background: #FFFDF8;
+      border: 2px solid var(--ink); border-radius: 12px;
+    }
+    textarea { min-height: 140px; resize: vertical; }
+    input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 3px solid var(--red); outline-offset: 2px; }
+    fieldset { border: 0; min-width: 0; }
+    legend { margin-bottom: 8px; }
+    .hint { font-weight: 400; }
+    .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .choice {
+      display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 10px 14px;
+      background: #FFFDF8; border: 2px solid var(--ink); border-radius: 12px; cursor: pointer;
+    }
+    .choice input { width: 22px; height: 22px; flex-shrink: 0; accent-color: var(--red); }
+    .choice input:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+    .booking-form .button { width: 100%; margin-top: 28px; cursor: pointer;
+      font-family: var(--body); }
+    .booking-form .button:focus-visible { outline: 3px solid var(--red); outline-offset: 6px; }
+    .hidden-field { display: none; }
+
+    /* ---------- Photo below the form ---------- */
+    .form-photo { max-width: 760px; margin: 56px auto 0;
+      display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover;
+      border: 3px solid var(--ink); border-radius: 18px;
+      box-shadow: 0 0 0 6px var(--cream), 0 0 0 9px var(--red); }
+
+    /* ---------- Footer ---------- */
+    footer { background: var(--ink); color: var(--cream); text-align: center; padding: 30px 16px; }
+    footer .tagline { font-family: var(--display); color: var(--gold); font-size: 1.25rem; }
+
+    /* ---------- Phone ---------- */
+    @media (max-width: 680px) {
+      .brand, .brand img { width: 100%; max-width: 520px; }
+      .nav-links { display: grid; grid-template-columns: repeat(3, 1fr); width: 100%; }
+      .nav-links li, .nav-links a { height: 100%; }
+      .nav-links a { padding: 6px 4px; font-size: .78rem; letter-spacing: .01em; line-height: 1.2;
+        border-color: var(--ink); border-radius: 12px; }
+      .page-intro { padding: 42px 0 40px; }
+      .form-section { padding: 32px 0 48px; }
+      .booking-form { padding: 22px 16px; box-shadow: 5px 5px 0 var(--ink); }
+      .fields, .choices { grid-template-columns: 1fr; }
+      .star { width: 24px; height: 24px; }
+      .star.small { width: 18px; height: 18px; }
+    }
+
+    /* Respect visitors who turn off motion */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .star { animation: none; }
+      .button { transition: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Reusable twinkle star shape -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="twinkle" viewBox="0 0 100 100">
+      <path d="M50 4 Q57 38 86 50 Q57 62 50 96 Q43 62 14 50 Q43 38 50 4Z"/>
+    </symbol>
+  </svg>
+
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <nav class="nav-row" aria-label="Main navigation">
+      <a class="brand" href="index.html">
+        <img src="Lucky_Flash_Header.png" alt="Lucky Flash Co. home" width="2172" height="724">
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="gallery.html">Flash Gallery</a></li>
+        <li><a href="custom.html">Custom Designs</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+        <li><a href="contact.html" aria-current="page">Contact and Booking</a></li>
+      </ul>
+    </nav>
+  </header>
+  <div class="trim" aria-hidden="true"></div>
+
+  <main id="main">
+
+    <!-- ========== PAGE INTRODUCTION ========== -->
+    <section class="page-intro" aria-labelledby="page-title">
+      <svg class="star" style="left:7%; top:34px" aria-hidden="true"><use href="#twinkle"/></svg>
+      <svg class="star small later" style="right:9%; top:56px" aria-hidden="true"><use href="#twinkle"/></svg>
+      <div class="wrap">
+        <h1 id="page-title"><span class="red">Contact</span> <span class="gold-text">and Booking</span></h1>
+        <p>Have something to celebrate? Tell us about your event and the lucky look you have in mind.</p>
+      </div>
+    </section>
+
+    <!-- ========== BOOKING INQUIRY FORM (Netlify Forms) ========== -->
+    <section class="form-section" aria-label="Booking inquiry form">
+      <div class="wrap">
+        <form class="booking-form" name="booking-inquiry" method="POST"
+              data-netlify="true" netlify-honeypot="bot-field">
+
+          <!-- Required by Netlify: must match the form name -->
+          <input type="hidden" name="form-name" value="booking-inquiry">
+
+          <!-- Spam trap: hidden from visitors, so leave it empty -->
+          <p class="hidden-field">
+            <label>Leave this field empty: <input name="bot-field" tabindex="-1" autocomplete="off"></label>
+          </p>
+
+          <p class="required-note">Please fill in all fields marked “(required).”</p>
+
+          <div class="fields">
+            <div class="field">
+              <label for="name">Name <span class="hint">(required)</span></label>
+              <input type="text" id="name" name="name" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="email">Email <span class="hint">(required)</span></label>
+              <input type="email" id="email" name="email" autocomplete="email" required>
+            </div>
+            <div class="field">
+              <label for="event-date">Event date <span class="hint">(required)</span></label>
+              <input type="date" id="event-date" name="event-date" required>
+            </div>
+            <div class="field">
+              <label for="location">Event location <span class="hint">(required)</span></label>
+              <input type="text" id="location" name="location" placeholder="Venue or city" required>
+            </div>
+            <div class="field">
+              <label for="event-type">Event type <span class="hint">(required)</span></label>
+              <select id="event-type" name="event-type" required>
+                <option value="">Choose an event type</option>
+                <option>Kids’ Birthday Party</option>
+                <option>Wedding or Private Party</option>
+                <option>Corporate Event or Brand Activation</option>
+                <option>Festival or Convention</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="guest-count">Estimated guest count <span class="hint">(required)</span></label>
+              <input type="number" id="guest-count" name="guest-count" min="1" step="1" inputmode="numeric" required>
+            </div>
+
+            <!-- Each checkbox has its own name so Netlify keeps every selection -->
+            <fieldset class="full">
+              <legend>Services of interest <span class="hint">(select all that apply)</span></legend>
+              <div class="choices">
+                <label class="choice"><input type="checkbox" name="service-temporary-tattoos" value="Yes"> Temporary Tattoos</label>
+                <label class="choice"><input type="checkbox" name="service-face-painting" value="Yes"> Face Painting</label>
+                <label class="choice"><input type="checkbox" name="service-glitter-art" value="Yes"> Glitter Art</label>
+                <label class="choice"><input type="checkbox" name="service-custom-designs" value="Yes"> Custom Designs</label>
+              </div>
+            </fieldset>
+
+            <div class="field full">
+              <label for="details">Extra details <span class="hint">(optional)</span></label>
+              <textarea id="details" name="details" rows="5" placeholder="Share your theme, design ideas, or questions."></textarea>
+            </div>
+          </div>
+
+          <button class="button" type="submit">Send Booking Inquiry</button>
+        </form>
+
+        <img class="form-photo" src="Event_plan.png" width="1448" height="1086"
+             alt="A Lucky Flash artist discusses event plans with a guest at the pop-up booth.">
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p class="tagline">A little luck goes a long way.</p>
+    <p>&copy; 2026 Lucky Flash Co.</p>
+  </footer>
+
+</body>
+</html>
