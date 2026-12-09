@@ -181,6 +181,10 @@
     .cookie-slot .button:focus-visible { outline: 3px solid var(--red); outline-offset: 4px; }
     .cookie-slot .cookie-message { margin: 14px auto 0; }
 
+    /* ---------- Vector graphics (SVG files) ---------- */
+    .divider { display: block; width: 100%; max-width: 640px; height: auto; margin: 0 auto 30px; }
+    .badge { display: block; width: 130px; height: auto; margin: 0 auto 18px; }
+
     /* ---------- Booking call-to-action ---------- */
     .booking { position: relative; background: var(--red); color: var(--cream);
       border-block: 3px solid var(--ink); padding: 60px 0; text-align: center; }
@@ -326,6 +330,7 @@
     <!-- ========== FORTUNE COOKIE (feature to be added later) ========== -->
     <section class="section fortune" aria-labelledby="fortune-title">
       <div class="wrap">
+        <img class="divider" src="sparkle-divider.svg" width="1200" height="80" alt="">
         <h2 id="fortune-title">What’s Your <span class="red">Lucky Flash?</span></h2>
         <p>Click the lucky cat to crack open your fortune cookie and reveal a tattoo design.</p>
 
@@ -346,6 +351,8 @@
       <svg class="star" style="left:7%; top:28px" aria-hidden="true"><use href="#twinkle"/></svg>
       <svg class="star small later" style="right:9%; top:44px" aria-hidden="true"><use href="#twinkle"/></svg>
       <div class="wrap">
+        <img class="badge" src="lucky-horseshoe-badge.svg" width="400" height="400"
+             alt="Lucky Flash horseshoe badge: a gold horseshoe with a red star inside">
         <h2 id="booking-title">Planning An Event?</h2>
         <p>Share your event details and let us know which services caught your eye.</p>
         <a class="button gold" href="contact.html">Inquire About Booking</a>
