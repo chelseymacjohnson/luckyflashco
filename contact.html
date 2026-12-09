@@ -164,9 +164,18 @@
       border: 3px solid var(--ink); border-radius: 18px;
       box-shadow: 0 0 0 6px var(--cream), 0 0 0 9px var(--red); }
 
+    /* ---------- Credits link ---------- */
+    .credits-note { text-align: center; margin-top: 36px; font-weight: 800; }
+    .credits-note a { color: var(--red); text-underline-offset: 4px; }
+    .credits-note a:focus-visible { outline: 3px solid var(--red); outline-offset: 4px; border-radius: 4px; }
+
     /* ---------- Footer ---------- */
     footer { background: var(--ink); color: var(--cream); text-align: center; padding: 30px 16px; }
     footer .tagline { font-family: var(--display); color: var(--gold); font-size: 1.25rem; }
+    footer .credits-link { margin: 10px 0; }
+    footer .credits-link a { color: var(--cream); font-weight: 800; text-underline-offset: 4px; }
+    footer .credits-link a:hover { color: var(--gold); }
+    footer .credits-link a:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; border-radius: 4px; }
 
     /* ---------- Phone ---------- */
     @media (max-width: 680px) {
@@ -302,6 +311,8 @@
 
         <img class="form-photo" src="Event_plan.png" width="1448" height="1086"
              alt="A Lucky Flash artist discusses event plans with a guest at the pop-up booth.">
+
+        <p class="credits-note"><a href="credits.html">Credits &amp; Sources &rarr;</a></p>
       </div>
     </section>
 
@@ -309,6 +320,7 @@
 
   <footer>
     <p class="tagline">A little luck goes a long way.</p>
+    <p class="credits-link"><a href="credits.html">Credits &amp; Sources</a></p>
     <p>&copy; 2026 Lucky Flash Co.</p>
   </footer>
 

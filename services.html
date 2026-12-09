@@ -157,6 +157,10 @@
     /* ---------- Footer ---------- */
     footer { background: var(--ink); color: var(--cream); text-align: center; padding: 30px 16px; }
     footer .tagline { font-family: var(--display); color: var(--gold); font-size: 1.25rem; }
+    footer .credits-link { margin: 10px 0; }
+    footer .credits-link a { color: var(--cream); font-weight: 800; text-underline-offset: 4px; }
+    footer .credits-link a:hover { color: var(--gold); }
+    footer .credits-link a:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; border-radius: 4px; }
 
     /* ---------- Phone ---------- */
     @media (max-width: 680px) {
@@ -293,6 +297,7 @@
 
   <footer>
     <p class="tagline">A little luck goes a long way.</p>
+    <p class="credits-link"><a href="credits.html">Credits &amp; Sources</a></p>
     <p>&copy; 2026 Lucky Flash Co.</p>
   </footer>
 
