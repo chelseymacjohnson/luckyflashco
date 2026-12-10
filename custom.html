@@ -127,16 +127,20 @@
     .section h2 { color: var(--red); }
     .section-note { max-width: 640px; margin: 12px auto 0; }
     .steps, .concepts { list-style: none; display: grid; gap: 24px; margin-top: 36px; }
-    .steps { grid-template-columns: repeat(4, 1fr); }
+    .steps { grid-template-columns: repeat(3, 1fr); max-width: 960px; margin-inline: auto; }
+    .request { padding: 56px 0; }
+    .request .steps { margin-top: 28px; }
+    .request-action { margin-top: 36px; }
     .step, .concept {
       background: var(--logo-cream); color: var(--ink);
       border: 3px solid var(--ink); border-radius: 18px;
     }
-    .step { padding: 24px 18px; box-shadow: 6px 6px 0 var(--ink); }
-    .step-number { display: grid; place-items: center; width: 56px; height: 56px;
-      margin: 0 auto 14px; font-family: var(--display); font-size: 1.5rem;
+    .step { padding: 22px 18px; box-shadow: 6px 6px 0 var(--ink); }
+    .step-number { display: grid; place-items: center; width: 50px; height: 50px;
+      margin: 0 auto 12px; font-family: var(--display); font-size: 1.5rem;
       background: var(--gold); border: 3px solid var(--ink); border-radius: 50%; }
     .step h3, .concept h3 { color: var(--red); margin-bottom: 10px; }
+    .step p { margin: 0; }
 
     /* ---------- Example concepts ---------- */
     .section.dark { background: var(--ink); color: var(--cream);
@@ -170,7 +174,6 @@
     footer .credits-link a:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; border-radius: 4px; }
 
     @media (max-width: 960px) {
-      .steps { grid-template-columns: repeat(2, 1fr); }
       .concepts { grid-template-columns: 1fr; max-width: 440px; margin-inline: auto; }
     }
 
@@ -183,7 +186,9 @@
         border-color: var(--ink); border-radius: 12px; }
       .page-intro { padding: 42px 0 40px; }
       .section { padding: 48px 0; }
-      .steps { grid-template-columns: 1fr; }
+      .steps { grid-template-columns: 1fr; max-width: 420px; gap: 16px; }
+      .request { padding: 44px 0; }
+      .request-action .button { display: block; max-width: 420px; margin-inline: auto; }
       .booking .button { display: block; }
       .star { width: 24px; height: 24px; }
       .star.small { width: 18px; height: 18px; }
@@ -238,32 +243,30 @@
     </section>
 
     <!-- ========== HOW TO REQUEST ========== -->
-    <section class="section" aria-labelledby="request-title">
+    <section class="section request" aria-labelledby="request-title">
       <div class="wrap">
-        <h2 id="request-title">How to Request a Design</h2>
-        <p class="section-note">Start with your idea. It doesn’t need to be perfectly planned.</p>
+        <h2 id="request-title">Let’s Get Custom!</h2>
+        <p class="section-note">Your event. Your theme. Your tattoos.</p>
         <ol class="steps">
           <li class="step">
             <span class="step-number" aria-hidden="true">1</span>
-            <h3>Send an Inquiry</h3>
-            <p>Use the button on this page to visit Contact and Booking. Tell us you’re interested in custom temporary tattoos.</p>
+            <h3>Get in Touch</h3>
+            <p>Tell us about your event.</p>
           </li>
           <li class="step">
             <span class="step-number" aria-hidden="true">2</span>
-            <h3>Share Event Details</h3>
-            <p>Include your event date, location, type of celebration, and estimated guest count.</p>
+            <h3>Share Your Vision</h3>
+            <p>Send us your ideas, theme or logo.</p>
           </li>
           <li class="step">
             <span class="step-number" aria-hidden="true">3</span>
-            <h3>Describe Your Idea</h3>
-            <p>Tell us about your theme, colors, wording, or symbols. For company branding, mention the logo and brand colors you want to use.</p>
-          </li>
-          <li class="step">
-            <span class="step-number" aria-hidden="true">4</span>
-            <h3>Talk Through the Design</h3>
-            <p>Discuss your idea and any questions about design options, timing, and pricing before making plans.</p>
+            <h3>Make It Yours</h3>
+            <p>We’ll work with you to create your custom designs.</p>
           </li>
         </ol>
+        <div class="request-action">
+          <a class="button" href="contact.html">Request a Custom Design</a>
+        </div>
       </div>
     </section>
 
